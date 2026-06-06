@@ -1,0 +1,103 @@
+---
+import '@fontsource/geist-sans';
+import '@fontsource/geist-mono';
+import '../styles/global.css';
+import { AnimatedThemeToggler } from '../components/ui/animated-theme-toggler';
+
+export interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<script is:inline>
+			const theme = (() => {
+				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+					return localStorage.getItem('theme');
+				}
+				if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+					return 'dark';
+				}
+				return 'light';
+			})();
+		
+			if (theme === 'light') {
+				document.documentElement.classList.remove('dark');
+			} else {
+				document.documentElement.classList.add('dark');
+			}
+			window.localStorage.setItem('theme', theme);
+		</script>
+		<script type="application/ld+json" is:inline set:html={JSON.stringify({
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "SyncShift",
+				"operatingSystem": "Any",
+				"applicationCategory": "MultimediaApplication",
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"description": "A 100% client-side subtitle and video timestamp shifter and repair engine."
+			})} />
+	</head>
+	<body class="bg-surface-base text-text-primary font-sans antialiased min-h-screen flex flex-col transition-colors duration-300">
+		<header class="border-b border-border-default bg-surface-muted sticky top-0 z-50">
+			<div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+				<a href="/" class="font-bold text-lg tracking-tight">SyncShift</a>
+				<nav class="flex items-center gap-6 text-sm text-text-secondary">
+					<a href="/" class="hover:text-text-primary transition-colors">Tools</a>
+					<a href="/about" class="hover:text-text-primary transition-colors">About</a>
+					<a href="/contact" class="hover:text-text-primary transition-colors">Contact</a>
+					<div class="h-4 w-px bg-border-default"></div>
+					<AnimatedThemeToggler
+						client:load
+						className="relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-default bg-surface-base text-text-primary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary [&_svg]:h-5 [&_svg]:w-5"
+					/>
+				</nav>
+			</div>
+		</header>
+		<main class="flex-1 max-w-7xl mx-auto w-full p-4 lg:p-8">
+			<slot />
+		</main>
+		<footer class="border-t border-border-default text-text-secondary text-xs p-8 mt-auto bg-surface-muted">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+				<div class="space-y-4">
+					<h4 class="font-bold text-text-primary">SyncShift</h4>
+					<p class="leading-relaxed">Professional subtitle synchronization and repair engine. 100% client-side, privacy-focused, and fast.</p>
+				</div>
+				<div class="space-y-4">
+					<h4 class="font-bold text-text-primary">Navigation</h4>
+					<ul class="space-y-2">
+						<li><a href="/" class="hover:text-text-primary transition-colors">Home</a></li>
+						<li><a href="/about" class="hover:text-text-primary transition-colors">About Us</a></li>
+						<li><a href="/contact" class="hover:text-text-primary transition-colors">Contact Us</a></li>
+					</ul>
+				</div>
+				<div class="space-y-4">
+					<h4 class="font-bold text-text-primary">Legal</h4>
+					<ul class="space-y-2">
+						<li><a href="/privacy" class="hover:text-text-primary transition-colors">Privacy Policy</a></li>
+						<li><a href="/terms" class="hover:text-text-primary transition-colors">Terms & Conditions</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="border-t border-border-default pt-8 text-center opacity-60">
+				<p>&copy; {new Date().getFullYear()} SyncShift. All processing happens locally on your device.</p>
+			</div>
+		</footer>
+	</body>
+</html>

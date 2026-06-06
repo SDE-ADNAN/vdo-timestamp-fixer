@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Shield, Zap } from 'lucide-react';
+---
+
+<Layout 
+  title="About Us | SyncShift - The Privacy-First Subtitle Engine" 
+  description="Learn about the mission and technology behind SyncShift, the world's most secure and fast subtitle synchronization tool."
+>
+  <div class="max-w-4xl mx-auto py-16 px-4">
+    <div class="text-center mb-16">
+      <h1 class="text-h1 mb-6">Our Mission</h1>
+      <p class="text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
+        We believe that professional-grade video editing tools should be fast, accessible, and 100% private. 
+        SyncShift was built to solve the frustration of out-of-sync subtitles without compromising on security.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 mb-20">
+      <div class="space-y-4">
+        <div class="w-12 h-12 rounded-lg bg-surface-muted flex items-center justify-center border border-border-default mb-4">
+          <Shield className="text-text-primary" size={24} />
+        </div>
+        <h2 class="text-h2">Privacy First</h2>
+        <p class="text-text-secondary leading-relaxed">
+          Traditional web tools force you to upload your personal video files to their servers. 
+          SyncShift breaks this cycle by using WebAssembly to process everything right in your browser. 
+          Your data never leaves your device.
+        </p>
+      </div>
+      <div class="space-y-4">
+        <div class="w-12 h-12 rounded-lg bg-surface-muted flex items-center justify-center border border-border-default mb-4">
+          <Zap className="text-text-primary" size={24} />
+        </div>
+        <h2 class="text-h2">High Performance</h2>
+        <p class="text-text-secondary leading-relaxed">
+          By leveraging the power of modern CPUs through FFmpeg.wasm, we can process large video files 
+          at near-native speeds. No more waiting for slow server uploads or processing queues.
+        </p>
+      </div>
+    </div>
+
+    <div class="bg-surface-muted rounded-2xl p-12 border border-border-default text-center">
+      <h2 class="text-h2 mb-6">Built for Creators</h2>
+      <p class="text-text-secondary leading-relaxed mb-8 max-w-2xl mx-auto">
+        Whether you are an international viewer, a content creator, or a professional video editor, 
+        SyncShift provides the precision you need to ensure your message is seen and heard at exactly 
+         the right moment.
+      </p>
+      <div class="flex justify-center gap-4">
+        <a href="/" class="bg-text-primary text-surface-base px-8 py-4 rounded-xl font-bold hover:scale-105 transition-transform">
+          Try the Repair Engine
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

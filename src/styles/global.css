@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-base: #ffffff;
+    --surface-muted: #f9f9f9;
+    --text-primary: #171717;
+    --text-secondary: #666666;
+    --border-default: #eaeaea;
+    color-scheme: light;
+  }
+
+  .dark {
+    --surface-base: #000000;
+    --surface-muted: #0a0a0a;
+    --text-primary: #ededed;
+    --text-secondary: #a1a1a1;
+    --border-default: #1f1f1f;
+    color-scheme: dark;
+  }
+}
+
+body {
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+}
+
+/* Required by Magic UI AnimatedThemeToggler: disable the default
+   view-transition cross-fade so the clip-path reveal is what you see. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

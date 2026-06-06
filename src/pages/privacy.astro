@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Privacy Policy | SyncShift" 
+  description="Privacy Policy for SyncShift - Our commitment to your data privacy and security."
+>
+  <article class="max-w-3xl mx-auto py-12 prose prose-invert">
+    <h1 class="text-h1 mb-8">Privacy Policy</h1>
+    <p class="text-text-secondary mb-8">Last Updated: June 4, 2026</p>
+
+    <section class="space-y-6">
+      <h2 class="text-h2 border-b border-border-default pb-2">1. 100% Client-Side Processing</h2>
+      <p>SyncShift is built on a "Privacy First" architecture. Unlike traditional subtitle tools, <strong>we never upload your video or subtitle files to any server</strong>. All processing, including video decoding, audio extraction via WebAssembly, and subtitle shifting, occurs entirely within your web browser on your local device.</p>
+
+      <h2 class="text-h2 border-b border-border-default pb-2">2. Information We Collect</h2>
+      <p>Because processing is client-side, we do not collect or store your media files. We only collect minimal, non-identifying technical data required for website operation:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Standard web server logs (IP address, browser type) for security and maintenance.</li>
+        <li>Anonymous usage analytics to help us improve the tool's performance.</li>
+        <li>Local storage preferences (such as your theme choice).</li>
+      </ul>
+
+      <h2 class="text-h2 border-b border-border-default pb-2">3. Cookies & Local Storage</h2>
+      <p>We use Local Storage to remember your preferences (e.g., Dark/Light mode). We do not use tracking cookies for advertising purposes.</p>
+
+      <h2 class="text-h2 border-b border-border-default pb-2">4. Data Security</h2>
+      <p>Since your files never leave your computer, the security of your media depends on the security of your local environment. We recommend using a modern, updated browser for the best protection.</p>
+
+      <h2 class="text-h2 border-b border-border-default pb-2">5. Changes to This Policy</h2>
+      <p>We may update this policy from time to time. Any changes will be posted on this page with an updated "Last Updated" date.</p>
+
+      <h2 class="text-h2 border-b border-border-default pb-2">6. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, please contact us through our <a href="/contact" class="text-text-primary underline">Contact Page</a>.</p>
+    </section>
+  </article>
+</Layout>

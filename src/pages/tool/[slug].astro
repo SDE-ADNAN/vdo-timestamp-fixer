@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolWorkspace from '../../components/ToolWorkspace';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'srt-shifter' }, props: { title: 'SRT Subtitle Shifter & Auto-Sync Tool' } },
+    { params: { slug: 'vtt-editor' }, props: { title: 'VTT Subtitle Editor & Visualizer' } },
+    { params: { slug: 'subtitle-visualizer' }, props: { title: 'Visual Subtitle Sync Engine' } },
+  ];
+}
+
+const { slug } = Astro.params;
+const { title } = Astro.props;
+---
+
+<Layout 
+	title={`${title} | SyncShift`} 
+	description={`Use our ${title} to fix out of sync audio directly in your browser without uploading files.`}
+>
+	<div class="flex flex-col h-[calc(100vh-140px)] gap-ds-6">
+		<div>
+			<h1 class="text-h2">{title}</h1>
+			<p class="text-text-secondary text-sm">Drag and drop your video and subtitle file below to start syncing.</p>
+		</div>
+		
+		<div class="flex-1 bg-surface-muted border border-border-default rounded-sm overflow-hidden flex flex-col relative shadow-1 min-h-0">
+			<ToolWorkspace client:load slug={slug} />
+		</div>
+	</div>
+</Layout>

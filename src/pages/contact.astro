@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Mail, Github, Twitter } from 'lucide-react';
+---
+
+<Layout 
+  title="Contact Us | SyncShift Support & Feedback" 
+  description="Get in touch with the SyncShift team for support, feature requests, or business inquiries."
+>
+  <div class="max-w-4xl mx-auto py-16 px-4">
+    <div class="text-center mb-16">
+      <h1 class="text-h1 mb-6">Get in Touch</h1>
+      <p class="text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
+        Have a feature request, found a bug, or just want to say hello? 
+        We are always listening to our users.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+      <div class="bg-surface-muted p-8 rounded-2xl border border-border-default space-y-6">
+        <h2 class="text-h2">Contact Information</h2>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 text-text-secondary hover:text-text-primary transition-colors">
+            <Mail size={20} />
+            <a href="mailto:support@syncshift.com">support@syncshift.com</a>
+          </div>
+          <div class="flex items-center gap-4 text-text-secondary hover:text-text-primary transition-colors">
+            <Github size={20} />
+            <a href="https://github.com/syncshift" target="_blank" rel="noopener noreferrer">github.com/syncshift</a>
+          </div>
+          <div class="flex items-center gap-4 text-text-secondary hover:text-text-primary transition-colors">
+            <Twitter size={20} />
+            <a href="https://twitter.com/syncshift" target="_blank" rel="noopener noreferrer">@syncshift</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-muted p-8 rounded-2xl border border-border-default">
+         <form class="space-y-4">
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-text-secondary">Full Name</label>
+              <input type="text" class="w-full bg-surface-base border border-border-default rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-text-primary" placeholder="Enter your name" required />
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-text-secondary">Email Address</label>
+              <input type="email" class="w-full bg-surface-base border border-border-default rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-text-primary" placeholder="Enter your email" required />
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-text-secondary">Message</label>
+              <textarea class="w-full bg-surface-base border border-border-default rounded-lg px-4 py-3 text-sm h-32 focus:outline-none focus:ring-2 focus:ring-text-primary" placeholder="How can we help?" required></textarea>
+            </div>
+            <button type="submit" class="w-full bg-text-primary text-surface-base font-bold py-3 rounded-lg hover:opacity-90 transition-opacity">
+              Send Message
+            </button>
+         </form>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <p class="text-sm text-text-secondary">
+        Expected response time: Within 24-48 hours.
+      </p>
+    </div>
+  </div>
+</Layout>

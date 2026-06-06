@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ArrowRight, FileVideo, Clock, ShieldCheck } from 'lucide-react';
+---
+
+<Layout 
+	title="SyncShift | Free Video Subtitle & Timestamp Fixer" 
+	description="Instantly fix out-of-sync subtitles directly in your browser. Visually align audio peaks with subtitle tracks using our secure, fast, client-side engine."
+>
+	<div class="flex flex-col items-center justify-center text-center py-20 max-w-3xl mx-auto">
+		<h1 class="text-h1 mb-ds-6">
+			Fix Out-of-Sync Subtitles <span class="text-text-secondary">Visually</span>
+		</h1>
+		<p class="text-lg text-text-secondary mb-ds-8 max-w-2xl">
+			Stop guessing timestamp offsets. Drop your video and subtitle file to see the audio waveform and align them perfectly in seconds. 100% private and runs entirely on your device.
+		</p>
+		
+		<div class="flex gap-ds-5">
+			<a href="/tool/srt-shifter" class="bg-text-primary text-surface-base hover:bg-white px-ds-8 py-ds-6 rounded-sm font-semibold transition-colors flex items-center gap-ds-4 shadow-2">
+				Launch Repair Engine <ArrowRight size={18} />
+			</a>
+		</div>
+	</div>
+
+	<div class="grid md:grid-cols-3 gap-ds-8 py-16 border-t border-border-default mt-ds-8">
+		<div class="p-ds-8 rounded-sm bg-surface-muted border border-border-default shadow-1">
+			<div class="w-10 h-10 rounded-xs bg-surface-base flex items-center justify-center border border-border-default mb-ds-5">
+				<Clock size={20} className="text-text-primary" />
+			</div>
+			<h2 class="text-h3 mb-ds-3">Visual Auto-Sync</h2>
+			<p class="text-text-secondary text-sm leading-relaxed">
+				We generate a waveform from your video's audio track right in the browser. Just drag the subtitle blocks to match the peaks.
+			</p>
+		</div>
+		<div class="p-ds-8 rounded-sm bg-surface-muted border border-border-default shadow-1">
+			<div class="w-10 h-10 rounded-xs bg-surface-base flex items-center justify-center border border-border-default mb-ds-5">
+				<ShieldCheck size={20} className="text-text-primary" />
+			</div>
+			<h2 class="text-h3 mb-ds-3">100% Private</h2>
+			<p class="text-text-secondary text-sm leading-relaxed">
+				Zero server uploads. Your gigabytes of video never leave your laptop, eliminating slow upload speeds and protecting your privacy.
+			</p>
+		</div>
+		<div class="p-ds-8 rounded-sm bg-surface-muted border border-border-default shadow-1">
+			<div class="w-10 h-10 rounded-xs bg-surface-base flex items-center justify-center border border-border-default mb-ds-5">
+				<FileVideo size={20} className="text-text-primary" />
+			</div>
+			<h2 class="text-h3 mb-ds-3">Universal Support</h2>
+			<p class="text-text-secondary text-sm leading-relaxed">
+				Works seamlessly with common subtitle formats like .SRT and .VTT alongside .MP4 or .MKV video files.
+			</p>
+		</div>
+	</div>
+</Layout>
